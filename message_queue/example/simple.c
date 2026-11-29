@@ -41,7 +41,7 @@ int main(int argc, char **argv) {
     int err;
     #define CHECKERR(func) if (err) { perror(#func); return err; }
 
-    err = mq_init(&mq); CHECKERR(mq_init);
+    mq_init(&mq);
     err = pthread_create(&printer_thread, NULL, printer, &mq); CHECKERR(pthread_create);
     err = pthread_detach(printer_thread); CHECKERR(pthread_detach);
     for (int i = 1; i < argc; ++i) {

@@ -3,12 +3,10 @@
 #include "message_queue_writer.h"
 
 
-int mq_init(struct message_queue *mq) {
-    int err;
+void mq_init(struct message_queue *mq) {
     mq->state = MQ_OPEN;
-    err = pthread_mutex_init(&mq->lock, NULL);
+    pthread_mutex_init(&mq->lock, NULL);
     mq->last_pushed = NULL;
-    return err;
 }
 
 int mq_is_open(struct message_queue *mq) {
