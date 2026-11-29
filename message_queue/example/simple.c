@@ -43,7 +43,6 @@ int main(int argc, char **argv) {
 
     mq_init(&mq);
     err = pthread_create(&printer_thread, NULL, printer, &mq); CHECKERR(pthread_create);
-    err = pthread_detach(printer_thread); CHECKERR(pthread_detach);
     for (int i = 1; i < argc; ++i) {
         messages[i - 1] = (struct char_array) {
             .data = argv[i],
@@ -52,7 +51,9 @@ int main(int argc, char **argv) {
         err = mq_push(&mq, &messages[i - 1]); CHECKERR(mq_push);
     }
     mq_close(&mq);
-    pthread_exit(0);
+    void *ret_val;
+    err = pthread_join(printer_thread, &ret_val); CHECKERR(pthread_join);
+    return 0;
 
     #undef CHECKERR
 }

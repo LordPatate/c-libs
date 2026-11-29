@@ -3,35 +3,40 @@
 #include "message_queue_writer.h"
 
 
-void mq_init(struct message_queue *mq) {
+int mq_init(struct message_queue *mq) {
+    int err;
     mq->state = MQ_OPEN;
-    pthread_mutex_init(&mq->lock, NULL);
+    err = pthread_mutex_init(&mq->lock, NULL);
     mq->last_pushed = NULL;
+    return err;
 }
 
 int mq_is_open(struct message_queue *mq) {
+    int err;
     enum queue_state state;
-    pthread_mutex_lock(&mq->lock);
+    err = pthread_mutex_lock(&mq->lock); if (err) return 0;
     state = mq->state;
     pthread_mutex_unlock(&mq->lock);
     return state == MQ_OPEN;
 }
 
-void mq_close(struct message_queue *mq) {
-    pthread_mutex_lock(&mq->lock);
+int mq_close(struct message_queue *mq) {
+    int err;
+    err = pthread_mutex_lock(&mq->lock); if (err) return err;
     mq->state = MQ_CLOSED;
     pthread_mutex_unlock(&mq->lock);
+    return 0;
 }
 
-void mq_destroy(struct message_queue *mq) {
-    pthread_mutex_destroy(&mq->lock);
+int mq_destroy(struct message_queue *mq) {
+    return pthread_mutex_destroy(&mq->lock);
 }
 
 int mq_push(struct message_queue *mq, void *message) {
-    int err = 0;
-    pthread_mutex_lock(&mq->lock);
+    int err;
+    err = pthread_mutex_lock(&mq->lock); if (err) return err;
     struct message_box *box = malloc(sizeof (struct message_box));
-    if (!box) { err = ENOMEM; }
+    if (!box) { err = ENOMEM; return err; }
     else {
         box->message = message;
         if (mq->last_pushed) {
@@ -43,12 +48,13 @@ int mq_push(struct message_queue *mq, void *message) {
         mq->last_pushed = box;
     }
     pthread_mutex_unlock(&mq->lock);
-    return err;
+    return 0;
 }
 
 void *mq_pop(struct message_queue *mq) {
+    int err;
     void *message = 0;
-    pthread_mutex_lock(&mq->lock);
+    err = pthread_mutex_lock(&mq->lock); if (err) return 0;
     if (mq->last_pushed) {
         struct message_box *box = mq->last_pushed->next;
         message = box->message;
