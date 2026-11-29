@@ -16,7 +16,7 @@ struct message_box {
 struct message_queue {
     enum queue_state state;
     pthread_mutex_t lock;
-    struct message_box *top;
+    struct message_box *last_pushed;
 };
 
 #endif /* !MESSAGE_QUEUE_INTERNAL_H */

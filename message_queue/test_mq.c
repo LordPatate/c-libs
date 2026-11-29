@@ -13,12 +13,13 @@ void *printer(void *arg) {
     struct message_queue *mq = arg;
     struct char_array *msg;
     while (mq_is_open(mq)) {
-        msg = mq_pop(mq);
-        while (msg != NULL) {
+        while ((msg = mq_pop(mq))) {
             fwrite(msg->data, 1, msg->size, stdout);
-            msg = mq_pop(mq);
         }
         sleep(1);
+    }
+    while ((msg = mq_pop(mq))) {
+        fwrite(msg->data, 1, msg->size, stdout);
     }
     mq_destroy(mq);
     pthread_exit(0);

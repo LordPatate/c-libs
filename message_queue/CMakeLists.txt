@@ -1,6 +1,12 @@
 cmake_minimum_required(VERSION 3.23)
 
-project(MessageQueue LANGUAGES C)
+project(MessageQueueProject LANGUAGES C)
+add_compile_options(
+    -Wall -Wextra
+)
+# add_compile_options(
+#     -g -O0
+# )
 
 add_library(MessageQueue)
 target_sources(MessageQueue
@@ -13,10 +19,6 @@ PUBLIC
         message_queue.h
         message_queue_writer.h
         message_queue_reader.h
-)
-target_compile_options(MessageQueue
-PUBLIC
-    -Wall -Wextra
 )
 target_link_libraries(MessageQueue
 PUBLIC
@@ -31,13 +33,4 @@ PRIVATE
 target_link_libraries(TestMessageQueue
 PUBLIC
     MessageQueue
-)
-target_compile_options(TestMessageQueue
-PUBLIC
-    -Wall -Wextra
-    -g
-)
-target_link_options(TestMessageQueue
-PUBLIC
-    -fsanitize=address
 )
