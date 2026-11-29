@@ -15,11 +15,13 @@ void *printer(void *arg) {
     while (mq_is_open(mq)) {
         while ((msg = mq_pop(mq))) {
             fwrite(msg->data, 1, msg->size, stdout);
+            putc('\n', stdout);
         }
         sleep(1);
     }
     while ((msg = mq_pop(mq))) {
         fwrite(msg->data, 1, msg->size, stdout);
+        putc('\n', stdout);
     }
     mq_destroy(mq);
     pthread_exit(0);
