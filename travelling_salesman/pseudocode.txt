@@ -1,0 +1,58 @@
+  |  1 |  2 |  3 |  4
+1 |  0 |  1 | r2 |  1
+2 |  1 |  0 |  1 | r2
+3 | r2 |  1 |  0 |  1
+4 |  1 | r2 |  1 |  0
+
+shortest_visit({2, 3 ,4}):
+    shortest_visit({3, 4}) -> 2
+    (1 -> 3 -> 4) -> 2
+
+    shortest_visit({2, 4}) -> 3
+    (1 -> 2 -> 4) -> 3
+
+    shortest_visit({2, 3}) -> 4
+    (1 -> 2 -> 3) -> 4  # preferred
+
+shortest_visit({2, 3, 4, 5}):
+    min(
+        shortest_visit({3, 4, 5}) -> 2
+        shortest_visit({2, 4, 5}) -> 3
+        shortest_visit({2, 3, 5}) -> 4
+        shortest_visit({2, 3, 4}) -> 5
+    )
+
+shortest_visit({3, 4, 5}):
+    shortest_visit({4, 5}) -> 3
+    shortest_visit({3, 5}) -> 4
+    # already done
+    shortest_visit({3, 4}) -> 5
+
+shortest_visit({2, 4, 5}):
+    # already done
+    shortest_visit({4, 5}) -> 2
+    shortest_visit({2, 5}) -> 4
+    # already done
+    shortest_visit({2, 4}) -> 5
+
+shortest_visit({2, 3, 5}):
+    # already done
+    shortest_visit({3, 5}) -> 2
+    # already done
+    shortest_visit({2, 5}) -> 3
+    # already done
+    shortest_visit({2, 3}) -> 5
+
+(cached)
+algo shortest_visit(remaining visits: V) -> distance, path {
+    if |V| <= 2 {
+        return 1 -> list(V)
+    } else {
+        return min(shortest_visit(V \ {k}) -> k for k in V)
+    }
+}
+
+algo shortest_tour(graph: G) -> distance, path {
+    allocate cache of size (2^(order(G) - 1))
+    return shortest_visit(nodes(G) \ {1}) -> 1
+}
