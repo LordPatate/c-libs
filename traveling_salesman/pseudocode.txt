@@ -1,8 +1,31 @@
-  |  1 |  2 |  3 |  4
-1 |  0 |  1 | r2 |  1
-2 |  1 |  0 |  1 | r2
-3 | r2 |  1 |  0 |  1
-4 |  1 | r2 |  1 |  0
+(cached)
+algo shortest_visit(remaining visits: V) -> distance, path {
+    if |V| <= 2 {
+        return 1 -> list(V)
+    } else {
+        return min(shortest_visit(V \ {k}) -> k for k in V)
+    }
+}
+
+algo shortest_tour(graph: G) -> distance, path {
+    allocate cache of size (2^(order(G) - 1))
+    return shortest_visit(nodes(G) \ {1}) -> 1
+}
+
+# Example on this square:
+
+    1 - 2
+    | X |
+    4 - 3
+
+Distances (r2 is square root of 2):
+  |  1    2    3    4 |
+--+-------------------+
+1 |  0    1   r2    1 |
+2 |  1    0    1   r2 |
+3 | r2    1    0    1 |
+4 |  1   r2    1    0 |
+--+-------------------+
 
 shortest_visit({2, 3 ,4}):
     shortest_visit({3, 4}) -> 2
@@ -13,6 +36,10 @@ shortest_visit({2, 3 ,4}):
 
     shortest_visit({2, 3}) -> 4
     (1 -> 2 -> 3) -> 4  # preferred
+
+
+# Adding a 5th node, see all the paths that would have
+ to be re-computed with brute force.
 
 shortest_visit({2, 3, 4, 5}):
     min(
@@ -42,17 +69,3 @@ shortest_visit({2, 3, 5}):
     shortest_visit({2, 5}) -> 3
     # already done
     shortest_visit({2, 3}) -> 5
-
-(cached)
-algo shortest_visit(remaining visits: V) -> distance, path {
-    if |V| <= 2 {
-        return 1 -> list(V)
-    } else {
-        return min(shortest_visit(V \ {k}) -> k for k in V)
-    }
-}
-
-algo shortest_tour(graph: G) -> distance, path {
-    allocate cache of size (2^(order(G) - 1))
-    return shortest_visit(nodes(G) \ {1}) -> 1
-}

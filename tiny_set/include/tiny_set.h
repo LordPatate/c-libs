@@ -17,6 +17,9 @@ void tinyset_add(uint8_t *set, uint8_t elem_id);
 ** No effect if it was not there. */
 void tinyset_remove(uint8_t *set, uint8_t elem_id);
 
+/* Return the number of elements the set contains. */
+uint8_t tinyset_cardinal(uint8_t set);
+
 /* Return a set containing all elements of left and right sets. */
 uint8_t tinyset_union(uint8_t left_set, uint8_t right_set);
 

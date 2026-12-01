@@ -10,6 +10,6 @@ int main(void) {
     TINYSET_FOREACH_elem_id_IN(s,
         printf("%u ", elem_id);
     )
-    puts("");
+    printf("\nsize: %u\n", tinyset_cardinal(s));
     return 0;
 }
