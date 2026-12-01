@@ -1,4 +1,5 @@
 #include "string_builder.h"
+#include "string_builder_internals.h"
 
 struct string_builder *new_string_builder() {
     struct string_builder *builder = malloc(sizeof(struct string_builder));

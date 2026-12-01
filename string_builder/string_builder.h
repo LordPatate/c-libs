@@ -28,6 +28,4 @@ char *build_string(struct string_builder *builder);
 // Free all associated data.
 void free_string_builder(struct string_builder *builder);
 
-#include "string_builder_internals.h"
-
 #endif // !STRING_BUILDER_H
