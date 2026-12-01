@@ -1,4 +1,5 @@
 #include "prefix_trees.h"
+#include "prefix_trees_internals.h"
 
 static struct node *_new_leaf(void *data) {
     struct node *leaf = malloc(sizeof(struct node));

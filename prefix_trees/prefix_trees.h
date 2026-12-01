@@ -51,6 +51,5 @@ void *ptree_fold(struct prefix_tree *tree, void *(aggregate)(void *, void *, voi
 // Free the data of each node and the nodes themselves.
 void ptree_free(struct prefix_tree *tree, void (*disposer)(void *));
 
-#include "prefix_trees_internals.h"
 
 #endif  // !PREFIX_TREES_H
