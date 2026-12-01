@@ -8,13 +8,13 @@ add_compile_options(
 #     -g -O0
 # )
 
-include_directories(include source)
+include_directories(include sources)
 
 add_library(MessageQueue)
 target_sources(MessageQueue
 PRIVATE
-    source/message_queue.c
-    source/message_queue_internal.h
+    sources/message_queue.c
+    sources/message_queue_internal.h
 PUBLIC
     FILE_SET HEADERS
     FILES
@@ -30,7 +30,7 @@ PUBLIC
 add_executable(SimpleExample)
 target_sources(SimpleExample
 PRIVATE
-    example/simple.c
+    examples/simple.c
 )
 target_link_libraries(SimpleExample
 PUBLIC
@@ -40,7 +40,7 @@ PUBLIC
 add_executable(BroadcastExample)
 target_sources(BroadcastExample
 PRIVATE
-    example/broadcast.c
+    examples/broadcast.c
 )
 target_link_libraries(BroadcastExample
 PUBLIC
