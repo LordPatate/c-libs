@@ -6,6 +6,7 @@
 /* A tiny set can contain up to 16 elements. */
 typedef uint16_t tinyset_t;
 typedef uint8_t tinyset_size_t;
+#define TINYSET_MAXSIZE ((tinyset_size_t) 16)
 
 /* Each element is a number from 0 to 15. */
 typedef int8_t tinyset_elt_t;
