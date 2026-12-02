@@ -14,13 +14,13 @@ add_library(MessageQueue)
 target_sources(MessageQueue
 PRIVATE
     sources/message_queue.c
-    sources/message_queue_internal.h
 PUBLIC
     FILE_SET HEADERS
     FILES
         include/message_queue.h
         include/message_queue_writer.h
         include/message_queue_reader.h
+        sources/message_queue_internal.h
 )
 target_link_libraries(MessageQueue
 PUBLIC
