@@ -10,7 +10,11 @@ typedef uint8_t tinyset_size_t;
 /* Each element is a number from 0 to 15. */
 typedef int8_t tinyset_elt_t;
 
+/* Return an empty set. */
 tinyset_t tinyset_empty(void);
+
+/* Return a singleton containing elem_id. elem_id must be at most 15. */
+tinyset_t tinyset_single(tinyset_elt_t elem_id);
 
 /* Verify if the set contains the element. elem_id must be at most 15. */
 int tinyset_contains(tinyset_t set, tinyset_elt_t elem_id);
@@ -22,6 +26,14 @@ void tinyset_add(tinyset_t *set, tinyset_elt_t elem_id);
 /* Remove the element from the set. elem_id must be at most 15.
 ** No effect if it was not there. */
 void tinyset_remove(tinyset_t *set, tinyset_elt_t elem_id);
+
+/* Return the set with elem_id added. elem_id must be at most 15.
+** No effect if it is already present.*/
+tinyset_t tinyset_with(tinyset_t set, tinyset_elt_t elem_id);
+
+/* Return the set with elem_id removed. elem_id must be at most 15.
+** No effect if it was not there.*/
+tinyset_t tinyset_without(tinyset_t set, tinyset_elt_t elem_id);
 
 /* Return the number of elements the set contains. */
 tinyset_size_t tinyset_cardinal(tinyset_t set);
