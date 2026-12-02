@@ -7,7 +7,7 @@ void print_tsp_answer(struct tsp_answer a) {
     printf("; size = %f\n", a.total_weight);
 }
 
-static void append_node(struct tsp_answer *a, uint8_t node_id, struct graph *G) {
+static void append_node(struct tsp_answer *a, tinyset_elt_t node_id, struct graph *G) {
     if (a->last == 0) {
         a->total_weight = G->nodes[0].edges[node_id].weight;
         a->last = malloc(sizeof (struct path_node));
@@ -53,13 +53,13 @@ struct tsp_answer copy_answer(struct tsp_answer a) {
 static struct tsp_answer cached_shortest_visit(
     struct tsp_answer *cache,
     struct graph *G,
-    uint8_t remaining_visits_set
+    tinyset_t remaining_visits_set
 );
 
 static struct tsp_answer shortest_visit(
     struct tsp_answer *cache,
     struct graph *G,
-    uint8_t remaining_visits_set
+    tinyset_t remaining_visits_set
 ) {
     struct tsp_answer a = {0};
     a.total_weight = INFINITY;
@@ -69,7 +69,7 @@ static struct tsp_answer shortest_visit(
         })
     } else {
         TINYSET_FOREACH_elem_id_IN(remaining_visits_set, {
-            uint8_t subset = remaining_visits_set;
+            tinyset_t subset = remaining_visits_set;
             tinyset_remove(&subset, elem_id);
             struct tsp_answer other = cached_shortest_visit(
                 cache, G, subset
@@ -90,12 +90,13 @@ static struct tsp_answer shortest_visit(
 static struct tsp_answer cached_shortest_visit(
     struct tsp_answer *cache,
     struct graph *G,
-    uint8_t remaining_visits_set
+    tinyset_t remaining_visits_set
 ) {
     if (cache[remaining_visits_set].unset) {
         cache[remaining_visits_set] = shortest_visit(
             cache, G, remaining_visits_set
         );
+        cache[remaining_visits_set].unset = false;
     }
     return cache[remaining_visits_set];
 }
@@ -104,16 +105,16 @@ struct tsp_answer shortest_tour(struct graph *G) {
     size_t cache_size = 1 << G->size;
     struct tsp_answer *cache = malloc(cache_size * sizeof (struct tsp_answer));
     for (size_t i = 0; i < cache_size; ++i) {
-        cache[i].unset = 1;
+        cache[i].unset = true;
     }
-    uint8_t all_except_start = tinyset_empty();
-    for (uint8_t node_id = 1; node_id < G->size; ++node_id) {
+    tinyset_t all_except_start = tinyset_empty();
+    for (tinyset_elt_t node_id = 1; node_id < G->size; ++node_id) {
         tinyset_add(&all_except_start, node_id);
     }
     struct tsp_answer a = {0};
     a.total_weight = INFINITY;
     TINYSET_FOREACH_elem_id_IN(all_except_start, {
-        uint8_t subset = all_except_start;
+        tinyset_t subset = all_except_start;
         tinyset_remove(&subset, elem_id);
         struct tsp_answer other = cached_shortest_visit(cache, G, subset);
         other = copy_answer(other);

@@ -3,8 +3,7 @@
 
 #include <stdint.h>
 
-/* A tiny set can contain up to 8 elements. */
-#define tinyset_empty() ((uint8_t) 0)
+#define tinyset_empty() ((tinyset_t) 0)
 
 /* Verify if the set contains the element. elem_id is between 0 and 7. */
 #define tinyset_contains(set, elem_id) (((set) & (1 << (elem_id))) != 0)
@@ -38,7 +37,7 @@
 ** The variable `elem_id` is accessible inside the loop body. */
 #undef TINYSET_FOREACH_elem_id_IN
 #define TINYSET_FOREACH_elem_id_IN(set, loop_body) \
-for (uint8_t elem_id = 0, mask = 1; elem_id < 8; ++elem_id, mask <<= 1) { \
+for (tinyset_elt_t elem_id = 0, mask = 1; elem_id < 8; ++elem_id, mask <<= 1) { \
     if ((set) & mask) { \
         loop_body \
     } \

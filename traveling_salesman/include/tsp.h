@@ -2,6 +2,7 @@
 #define TSP_H
 
 #include <float.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -10,11 +11,11 @@
 
 struct path_node {
     struct path_node *next;
-    uint8_t node_id;
+    tinyset_elt_t node_id;
 };
 
 struct tsp_answer {
-    uint8_t unset;
+    bool unset;
     double total_weight;
     struct path_node *first;
     struct path_node *last;
@@ -22,17 +23,17 @@ struct tsp_answer {
 
 struct edge {
     double weight;
-    uint8_t target_node_id;
+    tinyset_elt_t target_node_id;
 };
 
 struct graph_node {
     struct edge *edges;
-    uint8_t node_id;
+    tinyset_elt_t node_id;
 };
 
 struct graph {
     struct graph_node *nodes;
-    uint8_t size;
+    tinyset_size_t size;
 };
 
 struct tsp_answer shortest_tour(struct graph *G);

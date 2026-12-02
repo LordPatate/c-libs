@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 int main(void) {
-    uint8_t s = tinyset_empty();
+    tinyset_t s = tinyset_empty();
     tinyset_add(&s, 1);
     tinyset_add(&s, 3);
     tinyset_add(&s, 5);
